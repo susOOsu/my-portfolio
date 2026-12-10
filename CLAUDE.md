@@ -21,7 +21,7 @@
 
 ## HTML·CSS·JS 작성 규칙 (수업 11~18일차 기준, 모든 HTML 수정에 필수 적용)
 
-참고: http://serjin.dothome.co.kr/vibe/ (day11~day18 문서). 현재 적용 대상은 `ddoldol-diary.html` + `css/style.css` + `js/script.js`이며, 새로 만들거나 고치는 HTML도 같은 규칙을 따릅니다.
+참고: http://serjin.dothome.co.kr/vibe/ (day11~day18 문서). 현재 적용 대상은 `index.html` + `css/style.css` + `js/script.js`이며, 새로 만들거나 고치는 HTML도 같은 규칙을 따릅니다.
 
 **파일 나누기**
 - HTML은 `index`류 파일에, 모양은 `css/style.css`, 움직임은 `js/script.js`에 씁니다. `<style>`·`<script>` 안에 코드를 직접 쓰지 않고, `style="..."` 인라인 스타일도 쓰지 않습니다.

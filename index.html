@@ -1,265 +1,245 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>노똘똘 — Diary</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
-<style>
-:root{
-  --bg:#f4ede1; --bg2:#ece0cd; --line:rgba(59,42,29,.16); --ink:#2b2622; --ink-soft:#5c524a;
-  --gold:#c9a874; --gold-text:#7a5a1f;
-  --content: 1360px; --gut:20px;
-  --sp1:5px; --sp2:10px; --sp3:20px; --sp4:30px; --sp5:40px; --sp6:60px; --sp7:80px; --sp8:100px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-body{font-family:'Pretendard',-apple-system,'Malgun Gothic',sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
-img{max-width:100%;display:block}
-a{color:inherit;text-decoration:none}
-.shell{max-width:var(--content);margin:0 auto;padding:0 5%}
-.eyebrow{display:inline-block;font-size:14px;font-weight:700;letter-spacing:.2em;color:var(--gold-text);text-transform:uppercase;margin-bottom:var(--sp3)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
-.reveal.in{opacity:1;transform:translateY(0)}
-.btn{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;padding:13px 24px;border-radius:999px}
-.btn-gold{background:var(--gold);color:#3b2a1d}
-.btn-ghost{border:1px solid var(--line);color:var(--ink)}
-
-/* ---------- header ---------- */
-header.site{position:sticky;top:0;z-index:50;background:rgba(244,237,225,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header.site .shell{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
-.logo{font-size:17px;font-weight:800;letter-spacing:.02em}
-nav.main{display:flex;gap:var(--sp5)}
-nav.main a{font-size:15px;color:var(--ink-soft);font-weight:500}
-nav.main a:hover{color:var(--ink)}
-.menu-btn{display:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:var(--sp2);background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:18px;line-height:1;cursor:pointer;font-family:inherit}
-.cta-btn{justify-self:end}
-
-/* ---------- hero: asymmetric, image bleeds to edge ---------- */
-.hero{padding:var(--sp6) 0 0;overflow:hidden}
-.hero-row{display:flex;align-items:flex-end;gap:var(--sp6)}
-.hero-copy{flex:0 0 46%;padding-bottom:var(--sp8)}
-.hero-copy h1{font-size:clamp(36px,4vw,46px);font-weight:800;letter-spacing:-.02em;line-height:1.3;margin-bottom:var(--sp4)}
-.hero-copy p{font-size:16px;color:var(--ink-soft);max-width:420px;margin-bottom:var(--sp5)}
-.hero-visual{flex:1;aspect-ratio:4/5;border-radius:16px 16px 0 0;overflow:hidden;max-height:520px}
-.hero-visual img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
-
-/* ---------- section shells with alternating tone ---------- */
-.sec{padding:var(--sp8) 0;border-top:1px solid var(--line)}
-.hero{border-top:0}
-.tone{background:var(--bg2)}
-.sec-title{font-size:clamp(29px,3vw,36px);font-weight:800;letter-spacing:-.01em}
-
-/* ---------- about: sidebar labels + big text, no card boxes ---------- */
-.about-row{display:flex;gap:var(--sp6)}
-.side-labels{flex:0 0 40px;display:flex;flex-direction:column;gap:var(--sp5);padding-top:8px}
-.side-labels span{writing-mode:vertical-rl;font-size:14px;font-weight:700;letter-spacing:.14em;color:var(--ink-soft);text-transform:uppercase}
-.about-photo-sm{flex:0 0 300px;aspect-ratio:4/5;border-radius:12px;overflow:hidden}
-.about-photo-sm img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
-.about-main{flex:1}
-.about-main h2{font-size:clamp(29px,3vw,36px);font-weight:800;line-height:1.4;max-width:640px;margin-bottom:var(--sp4)}
-.about-main p{font-size:16px;color:var(--ink-soft);max-width:560px;margin-bottom:var(--sp5)}
-
-.info-line{display:flex;flex-wrap:wrap;gap:var(--sp6);margin-top:var(--sp8);padding-top:var(--sp7);border-top:1px solid var(--line)}
-.info-line .it{min-width:160px}
-.info-line .it .lbl{font-size:14px;color:var(--ink-soft);letter-spacing:.06em;margin-bottom:6px}
-.info-line .it .val{font-size:16px;font-weight:700}
-
-/* ---------- skill: plain divided row, no cards ---------- */
-.skill-row{display:flex;flex-wrap:wrap}
-.skill-row .s-item{flex:1;min-width:200px;padding:var(--sp5) var(--sp4);border-right:1px solid var(--line)}
-.skill-row .s-item:first-child{padding-left:0}
-.skill-row .s-item:last-child{border-right:0}
-.skill-row .num{font-size:14px;color:var(--gold-text);font-weight:700;margin-bottom:var(--sp3)}
-.skill-row .nm{font-size:17px;font-weight:800;margin-bottom:8px}
-.skill-row .dsc{font-size:14px;color:var(--ink-soft);line-height:1.6}
-
-/* ---------- placeholder note (no content yet) ---------- */
-.empty-note{padding:var(--sp6) 0;color:var(--ink-soft);font-size:16px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-
-/* ---------- board: plain list ---------- */
-.board-note{font-size:16px;color:var(--ink-soft);margin-bottom:var(--sp5);max-width:560px}
-.board-row{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
-.board-row:first-child{border-top:1px solid var(--line)}
-.board-row .bd{font-size:14px;font-weight:800;color:var(--gold-text);width:70px;flex-shrink:0}
-.board-row .bt{flex:1;font-size:16px;font-weight:700}
-.board-row .bm{font-size:14px;color:var(--ink-soft)}
-
-/* ---------- contact ---------- */
-.contact-row{display:flex;gap:var(--sp7);align-items:flex-start}
-.contact-copy{flex:0 0 34%}
-.contact-copy h2{font-size:29px;font-weight:800;line-height:1.4;margin-bottom:var(--sp3)}
-.contact-copy p{font-size:16px;color:var(--ink-soft)}
-.contact-form{flex:1;display:flex;flex-direction:column;gap:var(--sp3)}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp3)}
-.field label{display:block;font-size:14px;font-weight:700;margin-bottom:6px;color:var(--ink-soft)}
-.field input, .field textarea{width:100%;border:0;border-bottom:1px solid var(--line);padding:12px 2px;font-family:inherit;font-size:16px;background:transparent;color:var(--ink)}
-.field input::placeholder, .field textarea::placeholder{color:var(--ink-soft);opacity:1}
-.field input:focus-visible, .field textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-color:var(--ink)}
-
-/* ---------- footer ---------- */
-footer.site{padding:var(--sp2) 0 var(--sp8)}
-footer.site .inner{display:flex;align-items:center;justify-content:space-between;padding-top:var(--sp5);border-top:1px solid var(--line)}
-.fbrand{font-size:14px;font-weight:800}
-.frole{font-size:14px;color:var(--ink-soft);margin-left:8px}
-
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .reveal{opacity:1;transform:none;transition:none}
-}
-
-@media(max-width:960px){
-  header.site .shell{grid-template-columns:1fr auto auto}
-  .menu-btn{display:inline-flex}
-  nav.main{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:var(--sp2) 5%;background:var(--bg);border-bottom:1px solid var(--line)}
-  nav.main.open{display:flex}
-  nav.main a{font-size:15px;padding:14px 0;border-top:1px solid var(--line)}
-  nav.main a:first-child{border-top:0}
-  .hero-row{flex-direction:column}
-  .hero-copy{flex:none}
-  .hero-visual{width:100%;aspect-ratio:16/10}
-  .about-row{flex-direction:column;gap:var(--sp4)}
-  .about-photo-sm{width:100%;max-width:260px}
-  .side-labels{flex-direction:row;gap:var(--sp4)}
-  .side-labels span{writing-mode:horizontal-tb}
-  .skill-row .s-item{flex:1 1 45%;border-right:0;border-bottom:1px solid var(--line)}
-  .contact-row{flex-direction:column;gap:var(--sp5)}
-  .contact-copy{flex:none}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>노똘똘의 견생일지</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<header class="site">
-  <div class="shell">
-    <div class="logo"><span aria-hidden="true">🐾</span> 노똘똘</div>
-    <nav class="main" id="main-nav" aria-label="주 메뉴">
-      <a href="#about">소개</a>
-      <a href="#skill">특기</a>
-      <a href="#project">이야기</a>
-      <a href="#board">게시판</a>
-      <a href="#contact">인사하기</a>
-    </nav>
-    <a href="#contact" class="btn btn-ghost cta-btn">인사하기 →</a>
-    <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav">☰</button>
+  <!-- 공통 아이콘: 발바닥 (화면에는 보이지 않고, 아래에서 <use>로 불러 씀) -->
+  <svg class="svg-defs" aria-hidden="true">
+    <defs>
+      <g id="icon-paw" fill="#fff">
+        <ellipse cx="0" cy="6" rx="9" ry="7"/>
+        <circle cx="-10" cy="-6" r="3.5"/>
+        <circle cx="-3.5" cy="-11" r="3.5"/>
+        <circle cx="3.5" cy="-11" r="3.5"/>
+        <circle cx="10" cy="-6" r="3.5"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- 마우스 커서 이미지 (화면 가장자리에서만 사용) -->
+  <div id="fx-cursor" aria-hidden="true">
+    <img class="c-base" src="img/cursor-ddoldol.png" alt="" width="64" height="55">
+    <img class="c-ears" src="img/cursor-ears.png" alt="" width="64" height="69">
   </div>
-</header>
 
-<main>
-<section class="hero">
-  <div class="shell hero-row">
-    <div class="hero-copy reveal">
-      <div class="eyebrow">Diary</div>
-      <h1>노똘똘</h1>
-      <p>2012년생 꼬마 닥스훈트 노똘똘의 일지</p>
-      <div style="display:flex;gap:10px">
-        <a href="#project" class="btn btn-gold">이야기 보기 →</a>
-        <a href="#about" class="btn btn-ghost">소개 더 보기</a>
-      </div>
-    </div>
-    <div class="hero-visual reveal">
-      <img src="img/visual.jpg" alt="">
-    </div>
+  <!-- 인트로 -->
+  <div id="intro" aria-hidden="true">
+    <div id="intro-bg"></div>
+    <canvas id="intro-cv"></canvas>
+    <button type="button" class="skip" id="intro-skip">건너뛰기 →</button>
   </div>
-</section>
 
-<section class="sec" id="about">
-  <div class="shell">
-    <div class="about-row">
-      <div class="side-labels">
-        <span>About</span>
-        <span>Info</span>
-      </div>
-      <div class="about-photo-sm reveal"><img src="img/profile.jpg" alt="노똘똘"></div>
-      <div class="about-main">
-        <h2 class="reveal">안녕하세요, 노똘똘입니다.</h2>
-        <p class="reveal">2012년생 꼬마 닥스훈트입니다. 이 페이지에 노똘똘의 하루하루를 기록해두려고 합니다.</p>
 
-        <div class="info-line reveal">
-          <div class="it"><div class="lbl">이름</div><div class="val">노똘똘</div></div>
-          <div class="it"><div class="lbl">견종</div><div class="val">닥스훈트</div></div>
-          <div class="it"><div class="lbl">태어난 해</div><div class="val">2012년</div></div>
+  <!-- 헤더 -->
+  <header class="site">
+    <div class="shell">
+      <h1><a href="#top" class="logo">노똘똘<span aria-hidden="true">🐾</span></a></h1>
+      <nav class="main" id="main-nav" aria-label="주 메뉴">
+        <h2 class="blind">주메뉴 영역</h2>
+        <ul>
+          <li class="has-drop"><a href="#profile">똘Profile</a><ul class="drop"><li><a href="profile.html">구석구석</a></li></ul></li>
+          <li class="has-drop"><a href="#holiday">똘Holiday</a><ul class="drop"><li><a href="holiday.html">연혁</a></li></ul></li>
+          <li class="has-drop"><a href="#log">똘Log</a><ul class="drop"><li><a href="log.html">모아보기</a></li></ul></li>
+          <li><a href="#notice">똘Notice</a></li>
+          <li><a href="#dear">Dear똘</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="menu-btn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="main-nav">☰</button>
+    </div>
+  </header>
+
+
+  <main id="top">
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="shell grid">
+        <div class="hero-copy">
+          <span class="eyebrow">DDOLDDOL'S Diary</span>
+          <h2>노똘똘의<br><em>견생일지</em></h2>
+          <p>본투비 막내<br>가족밖에 모르는 착한 애교쟁이<br>왕스훈트지만 마음만은 미니 닥스훈트다!</p>
+        </div>
+        <div class="hero-visual">
+          <span class="circle two" aria-hidden="true"></span>
+          <img src="img/main-dog.png" alt="활짝 웃고 있는 스탠다드 닥스훈트 노똘똘" width="900" height="1411">
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
+    <!-- //HERO -->
 
-<section class="sec tone" id="skill">
-  <div class="shell">
-    <div class="eyebrow">Skill</div>
-    <h2 class="sec-title" style="margin-bottom:var(--sp7)">특기</h2>
-    <div class="empty-note">특기 준비 중입니다.</div>
-  </div>
-</section>
 
-<section class="sec" id="project">
-  <div class="shell">
-    <div class="eyebrow">Portfolio</div>
-    <h2 class="sec-title" style="margin-bottom:var(--sp7)">이야기</h2>
-    <div class="empty-note">프로젝트 준비 중</div>
-  </div>
-</section>
+    <!-- 2. PROFILE -->
+    <section class="sec tone" id="profile">
+      <svg class="wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 L0 45 C240 0 480 80 720 40 S1200 0 1440 45 L1440 80 Z"/>
+      </svg>
 
-<section class="sec tone" id="board">
-  <div class="shell">
-    <div class="eyebrow">Board</div>
-    <h2 class="sec-title" style="margin-bottom:var(--sp6)">게시판</h2>
-    <p class="board-note">노똘똘의 하루하루를 남기는 곳입니다. Supabase와 연결하면 실제로 글을 쓰고 불러오는 게시판으로 바뀝니다.</p>
-    <div class="empty-note">아직 등록된 글이 없습니다.</div>
-  </div>
-</section>
+      <div class="shell">
+        <div class="grid">
+          <div class="profile-photo">
+            <span class="bg" aria-hidden="true"></span>
+            <div class="blink" id="blink">
+              <img src="img/profile-dog.png" alt="카메라를 올려다보는 노똘똘의 얼굴" width="1400" height="944">
+              <img class="closed" src="img/profile-dog-closed.png" alt="" aria-hidden="true" width="1400" height="944">
+            </div>
+          </div>
 
-<section class="sec" id="contact">
-  <div class="shell contact-row">
-    <div class="contact-copy reveal">
-      <div class="eyebrow">Contact</div>
-      <h2>노똘똘에게<br>인사를<br>남겨주세요.</h2>
-      <p>안부나 하고 싶은 말을 남겨주세요.<br>확인 후 답장드리겠습니다.</p>
-    </div>
-    <form class="contact-form reveal">
-      <div class="field-row">
-        <div class="field"><label for="f-name">이름</label><input id="f-name" name="name" autocomplete="name" type="text" placeholder="이름을 입력해주세요."></div>
-        <div class="field"><label for="f-email">이메일</label><input id="f-email" name="email" autocomplete="email" type="email" placeholder="이메일을 입력해주세요."></div>
+          <div class="profile-info">
+            <span class="eyebrow">Profile</span>
+            <div class="title-row">
+              <h2>똘Profile</h2>
+              <a href="profile.html" class="btn btn-sub">구석구석 알아보기 →</a>
+            </div>
+            <dl class="info-list">
+              <div class="info-line"><dt>이름</dt><dd>노똘똘</dd></div>
+              <div class="info-line"><dt>견종</dt><dd>스탠다드 닥스훈트</dd></div>
+              <div class="info-line"><dt>생일</dt><dd>2012년 5월 26일</dd></div>
+              <div class="info-line"><dt>성격</dt><dd>시크한 애교왕자</dd></div>
+            </dl>
+          </div>
+        </div>
       </div>
-      <div class="field"><label for="f-msg">남길 말</label><textarea id="f-msg" name="message" rows="5" placeholder="노똘똘에게 하고 싶은 말을 남겨주세요."></textarea></div>
-      <button type="submit" class="btn btn-gold" style="align-self:flex-start;border:0;cursor:pointer">보내기 →</button>
-    </form>
-  </div>
-</section>
-</main>
+    </section>
+    <!-- //PROFILE -->
 
-<footer class="site">
-  <div class="shell">
-    <div class="inner">
-      <div style="display:flex;align-items:baseline">
-        <span class="fbrand"><span aria-hidden="true">🐾</span> 노똘똘</span><span class="frole">Since 2012</span>
+
+    <!-- 3. HOLIDAY : 1·2·3살과 홀수 나이(5~13살) 사진 모음 + 함께한 시간 -->
+    <section class="holiday" id="holiday">
+      <div class="holiday-stick">
+        <div class="hol-head">
+          <span class="eyebrow">Holiday</span>
+          <h2 class="hol-title">똘's HOLIDAY</h2>
+          <a class="btn btn-point" href="holiday.html">똘똘 연혁 보기 →</a>
+        </div>
+
+        <div class="hol-stage">
+          <div class="time-panel" id="together">
+            <span class="eyebrow">Together</span>
+            <h3>함께한 시간</h3>
+            <p class="time-sub">이렇게 귀엽지만 <em>이만큼이나</em> 살았어요!</p>
+            <ul class="time-list">
+              <li class="counter"><span class="n" id="c-year">0</span><span class="u">년</span></li>
+              <li class="counter"><span class="n" id="c-month">0</span><span class="u">달</span></li>
+              <li class="counter"><span class="n" id="c-week">0</span><span class="u">주</span></li>
+              <li class="counter"><span class="n" id="c-day">0</span><span class="u">일</span></li>
+              <li class="counter"><span class="n" id="c-hour">0</span><span class="u">시간</span></li>
+              <li class="counter"><span class="n" id="c-sec">0</span><span class="u">초</span></li>
+            </ul>
+          </div>
+
+          <!-- 사진 8장은 js/script.js 가 만들어 넣음 (1·2·3·5·7·9·11·13살) -->
+          <div class="hol-frame" id="hol-frame" role="group" aria-label="1살부터 13살까지 노똘똘 사진"></div>
+        </div>
       </div>
+    </section>
+    <!-- //HOLIDAY -->
+
+
+    <!-- 4. LOG : 클릭 사진첩 -->
+    <section class="sec tone alt" id="log">
+      <svg class="wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 80 L0 40 C240 80 480 0 720 45 S1200 80 1440 40 L1440 80 Z"/>
+      </svg>
+
+      <div class="shell log-head">
+        <div class="log-title">
+          <span class="eyebrow">Log</span>
+          <div class="log-title-row">
+            <h2>똘Log</h2>
+            <a class="btn btn-point" href="log.html">사진 더보기 →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 슬라이드는 js/script.js 의 PHOTOS 목록으로 만들어짐 -->
+      <div class="slider-view" id="slider-view" tabindex="0" aria-label="똘똘 사진첩">
+        <ul class="slider" id="slider"></ul>
+      </div>
+
+      <!-- 지금 가운데에 있는 사진 표시 (발자국은 js/script.js 가 만듦) -->
+      <div class="dots" id="dots"></div>
+    </section>
+    <!-- //LOG -->
+
+
+    <!-- 5. NOTICE : 게시판 -->
+    <section class="sec notice" id="notice">
+      <div class="shell">
+        <div class="notice-head">
+          <div>
+            <span class="eyebrow">Notice</span>
+            <h2>똘Notice</h2>
+          </div>
+          <button type="button" class="btn btn-ghost" data-soon>더 보러가기 →</button>
+        </div>
+
+        <ul class="board">
+          <li><span class="tag">공지</span><span class="t">똘똘이 견생일지가 문을 열었어요!</span><time class="d" datetime="2026-10-20">2026.10.20</time></li>
+          <li><span class="tag">오늘</span><span class="t">오늘의 산책은 한강 공원으로 다녀왔어요.</span><time class="d" datetime="2026-10-19">2026.10.19</time></li>
+          <li><span class="tag">오늘</span><span class="t">새 간식을 받고 미어캣 자세를 보여줬어요.</span><time class="d" datetime="2026-10-18">2026.10.18</time></li>
+          <li><span class="tag">소식</span><span class="t">사진첩에 새로운 사진이 추가될 예정이에요.</span><time class="d" datetime="2026-10-15">2026.10.15</time></li>
+        </ul>
+      </div>
+    </section>
+    <!-- //NOTICE -->
+
+
+    <!-- 6. DEAR똘 : 편지 남기기 -->
+    <section class="sec dear" id="dear">
+      <div class="shell grid">
+        <div class="dear-copy">
+          <span class="eyebrow">Dear</span>
+          <h2>Dear똘</h2>
+          <p>똘똘이에게 하고 싶은 말을<br>편지처럼 남겨주세요.</p>
+        </div>
+
+        <div class="dear-body">
+          <form class="dear-form" id="letter-form">
+            <div class="field">
+              <label for="l-name">보내는 사람</label>
+              <input type="text" id="l-name" autocomplete="name" placeholder="이름을 입력해주세요." maxlength="20">
+            </div>
+            <div class="field">
+              <label for="l-msg">편지</label>
+              <textarea id="l-msg" rows="5" placeholder="똘똘에게 하고 싶은 말을 남겨주세요." maxlength="300" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-point">보내기 →</button>
+          </form>
+
+          <!-- 남긴 편지 목록은 js/script.js 가 채움 -->
+          <div class="letters" id="letters"></div>
+        </div>
+      </div>
+    </section>
+    <!-- //DEAR -->
+
+  </main>
+
+
+  <!-- 푸터 -->
+  <footer class="site">
+    <div class="shell">
+      <p>노똘똘🐾 견생일지</p>
+      <small>© 노똘똘</small>
     </div>
-  </div>
-</footer>
+  </footer>
 
-<script>
-const els = document.querySelectorAll('.reveal');
-const io = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-}, {threshold:0.12});
-els.forEach(el=>io.observe(el));
+  <!-- 준비중 안내 창 -->
+  <dialog class="soon" id="soon" aria-labelledby="soon-text">
+    <p id="soon-text">아직 준비중이에요 🐾</p>
+    <button type="button" class="btn btn-point" id="soon-close">확인</button>
+  </dialog>
 
-const menuBtn = document.querySelector('.menu-btn');
-const mainNav = document.getElementById('main-nav');
-function setMenu(open){
-  mainNav.classList.toggle('open', open);
-  menuBtn.setAttribute('aria-expanded', open);
-  menuBtn.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
-  menuBtn.textContent = open ? '✕' : '☰';
-}
-menuBtn.addEventListener('click', ()=>setMenu(!mainNav.classList.contains('open')));
-mainNav.addEventListener('click', e=>{ if(e.target.closest('a')) setMenu(false); });
-document.addEventListener('keydown', e=>{ if(e.key==='Escape' && mainNav.classList.contains('open')){ setMenu(false); menuBtn.focus(); } });
-</script>
+  <!-- 맨 위로 -->
+  <button type="button" class="to-top" id="to-top" aria-label="맨 위로">↑</button>
 
+  <script src="js/script.js"></script>
+  <script src="js/top.js"></script>
 </body>
 </html>
