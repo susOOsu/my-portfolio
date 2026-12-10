@@ -18,7 +18,7 @@
         <ul>
           <li><a href="profile.html">똘Profile</a></li>
           <li><a href="holiday.html">똘Holiday</a></li>
-          <li><a href="#" data-soon aria-current="page">똘Log</a></li>
+          <li><a href="log.html" aria-current="page">똘Log</a></li>
           <li><a href="#" data-soon>똘Notice</a></li>
           <li><a href="#" data-soon>Dear똘</a></li>
         </ul>
@@ -28,78 +28,121 @@
   </header>
 
 
+  <!-- 스마트폰 홈에서 앱을 여는 첫 화면 (장식) -->
+  <div class="app-splash" aria-hidden="true">
+    <div class="home">
+      <p class="home-time">5:26</p>
+      <ul class="home-apps">
+        <li><span class="ic">🦴</span><span class="lb">간식</span></li>
+        <li><span class="ic">🐕</span><span class="lb">산책</span></li>
+        <li><span class="ic">💤</span><span class="lb">낮잠</span></li>
+        <li><span class="ic">🎾</span><span class="lb">장난감</span></li>
+        <li class="target"><span class="ic ic-insta"></span><span class="lb">똘스타그램</span></li>
+        <li><span class="ic">📷</span><span class="lb">카메라</span></li>
+        <li><span class="ic">💌</span><span class="lb">편지</span></li>
+        <li><span class="ic">🏥</span><span class="lb">병원</span></li>
+        <li><span class="ic">🎂</span><span class="lb">생일</span></li>
+      </ul>
+    </div>
+    <div class="app-open">
+      <span class="ic ic-insta"></span>
+      <span class="app-name">똘스타그램</span>
+    </div>
+  </div>
+
   <main id="top">
 
     <!-- 1. LOG : 사진 모아보기 -->
-    <section class="sec">
-      <div class="shell">
-        <span class="eyebrow">Log</span>
-        <h2>똘Log 모아보기</h2>
+    <section class="sec insta-sec">
+      <div class="shell insta">
+        <h2 class="blind">똘Log 모아보기</h2>
+        <div class="insta-head">
+          <span class="insta-avatar"><img src="img/log/09.jpg" alt="" width="800" height="1000"></span>
+          <div class="insta-info">
+            <div class="insta-top">
+              <p class="insta-id">ddol_ddol</p>
+              <button type="button" class="follow" id="follow" aria-pressed="false">팔로우</button>
+            </div>
+            <dl class="insta-stats">
+              <div><dt>게시물</dt><dd>8</dd></div>
+              <div><dt>견생</dt><dd>14년</dd></div>
+              <div><dt>산책 사랑</dt><dd>∞</dd></div>
+            </dl>
+            <p class="insta-bio"><strong>노똘똘</strong><br>본투비 막내 · 왕스훈트지만 마음만은 미니 🐾</p>
+          </div>
+        </div>
+        <ul class="highlights" aria-label="하이라이트">
+          <li><button type="button" data-post="0"><span><img src="img/log/01.jpg" alt="" width="800" height="1000"></span>아기똘</button></li>
+          <li><button type="button" data-post="1"><span><img src="img/log/06.jpg" alt="" width="800" height="1000"></span>산책</button></li>
+          <li><button type="button" data-post="2"><span><img src="img/log/02.jpg" alt="" width="800" height="1000"></span>친구</button></li>
+          <li><button type="button" data-post="3"><span><img src="img/log/07.jpg" alt="" width="800" height="1000"></span>병원</button></li>
+          <li><button type="button" data-post="6"><span><img src="img/log/04.jpg" alt="" width="800" height="1000"></span>간식</button></li>
+        </ul>
         <ul class="log-grid">
-          <li>
+          <li data-tags="#견생1일차 #막내등장">
             <figure>
-              <img src="img/log/01.jpg" alt="가족의 손 위에 안겨 있는 갓 태어난 노똘똘" width="408" height="544">
+              <button type="button" class="post-open"><img src="img/log/01.jpg" alt="가족의 손 위에 안겨 있는 갓 태어난 노똘똘" width="408" height="544"></button>
               <figcaption>
                 <h3>안녕하세요 🐾</h3>
                 <p>전 방금 태어났고, 평생 가족을 만났어요.</p>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#산책중독 #킁킁">
             <figure>
-              <img src="img/log/06.jpg" alt="파란 목줄을 하고 산책길 앞쪽을 바라보는 노똘똘의 뒷모습" width="800" height="1000">
+              <button type="button" class="post-open"><img src="img/log/06.jpg" alt="파란 목줄을 하고 산책길 앞쪽을 바라보는 노똘똘의 뒷모습" width="800" height="1000"></button>
               <figcaption>
                 <h3>저는 산책이 정말 좋아요.</h3>
                 <p>저기 뭐가 있는 것 같아요. 킁킁</p>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#강아지카페 #동공지진">
             <figure>
-              <img src="img/log/02.jpg" alt="강아지 카페에서 잔뜩 얼어 있는 노똘똘" width="540" height="720">
+              <button type="button" class="post-open"><img src="img/log/02.jpg" alt="강아지 카페에서 잔뜩 얼어 있는 노똘똘" width="540" height="720"></button>
               <figcaption>
                 <h3>견생 첫 강아지카페</h3>
                 <p>완전 동공지진이예요. 얼음!</p>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#발다침 #그래도신남">
             <figure>
-              <img src="img/log/07.jpg" alt="발에 붕대를 감고 넥카라를 쓴 채 혀를 내밀고 있는 노똘똘" width="800" height="1000">
+              <button type="button" class="post-open"><img src="img/log/07.jpg" alt="발에 붕대를 감고 넥카라를 쓴 채 혀를 내밀고 있는 노똘똘" width="800" height="1000"></button>
               <figcaption>
                 <h3>발을 다쳤어요..</h3>
                 <p>그래도 천방지축!</p>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#밥상지킴이 #한입만">
             <figure>
-              <img src="img/log/03.jpg" alt="식탁에 차려진 밥상을 의자 위에서 지켜보는 노똘똘의 뒷모습" width="810" height="1080">
+              <button type="button" class="post-open"><img src="img/log/03.jpg" alt="식탁에 차려진 밥상을 의자 위에서 지켜보는 노똘똘의 뒷모습" width="810" height="1080"></button>
               <figcaption>
                 <h3>이건 절 위해 차려진 밥상이겠죠?</h3>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#부자견 #세상공부">
             <figure>
-              <img src="img/log/09.jpg" alt="천 원짜리 지폐를 베고 소파에 엎드려 카메라를 바라보는 노똘똘" width="800" height="1000">
+              <button type="button" class="post-open"><img src="img/log/09.jpg" alt="천 원짜리 지폐를 베고 소파에 엎드려 카메라를 바라보는 노똘똘" width="800" height="1000"></button>
               <figcaption>
                 <h3>저도 이제 세상을 좀 알아요.</h3>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#갇힘 #간식은저기">
             <figure>
-              <img src="img/log/04.jpg" alt="투명한 상자 안에 갇혀 바닥의 간식을 바라보는 노똘똘" width="810" height="1080">
+              <button type="button" class="post-open"><img src="img/log/04.jpg" alt="투명한 상자 안에 갇혀 바닥의 간식을 바라보는 노똘똘" width="810" height="1080"></button>
               <figcaption>
                 <h3>눈 앞에 간식이 있는데 나갈 수가 없어요.</h3>
                 <p>분명 들어오는 건 쉬웠는데...</p>
               </figcaption>
             </figure>
           </li>
-          <li>
+          <li data-tags="#유모차산책 #할스훈트">
             <figure>
-              <img src="img/log/05.jpg" alt="유모차에서 눈을 감고 산책을 즐기는 노똘똘" width="810" height="1080">
+              <button type="button" class="post-open"><img src="img/log/05.jpg" alt="유모차에서 눈을 감고 산책을 즐기는 노똘똘" width="810" height="1080"></button>
               <figcaption>
                 <h3>할스훈트가 되었지만, 여전히 산책은 좋아요!</h3>
               </figcaption>
@@ -120,6 +163,26 @@
       <small>© 노똘똘</small>
     </div>
   </footer>
+
+  <!-- 사진 크게 보기 -->
+  <dialog class="post" id="post" aria-labelledby="post-title">
+    <div class="post-photo" id="post-photo">
+      <img id="post-img" src="img/log/01.jpg" alt="" width="800" height="1000">
+      <span class="post-heart" id="post-heart" aria-hidden="true">♥</span>
+    </div>
+    <div class="post-body">
+      <p class="insta-id">ddol_ddol</p>
+      <h3 id="post-title">제목</h3>
+      <p id="post-text"></p>
+      <p class="post-tags" id="post-tags"></p>
+      <div class="post-actions">
+        <button type="button" id="post-like" aria-pressed="false" aria-label="좋아요">♡</button>
+        <button type="button" id="post-prev" aria-label="이전 사진">‹</button>
+        <button type="button" id="post-next" aria-label="다음 사진">›</button>
+      </div>
+    </div>
+    <button type="button" class="post-close" id="post-close" aria-label="닫기">✕</button>
+  </dialog>
 
   <!-- 준비중 안내 창 -->
   <dialog class="soon" id="soon" aria-labelledby="soon-text">

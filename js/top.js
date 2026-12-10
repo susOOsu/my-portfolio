@@ -30,5 +30,25 @@ function initSide() {
 }
 
 
+/* ---------- 스크롤 등장 (메인 페이지처럼 아래에서 떠오름) ---------- */
+function initSubReveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const els = document.querySelectorAll('main .eyebrow, main h2:not(.blind), .log-grid li, .history-next > p, .history-next h3');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('in');
+      observer.unobserve(entry.target);
+    });
+  }, { threshold: .12 });
+  els.forEach((el, i) => {
+    el.classList.add('reveal');
+    if (el.tagName === 'LI') el.style.setProperty('--d', (i % 4) * .1 + 's');
+    observer.observe(el);
+  });
+}
+
+
 initTop();
 initSide();
+initSubReveal();
