@@ -899,3 +899,120 @@ body main section:not(.hero) h2:not(.blind), body main .hol-head h2.hol-title {f
   from {opacity: 0; scale: .6;}
   to {opacity: 1; scale: 1;}
 }
+/* 첫 화면: 넓은 PC 에서 글을 크게 */
+@media (min-width: 1200px) {
+  .hero-copy h2 {font-size: clamp(88px, 7.4vw, 112px);}
+}
+/* 첫 화면: PC 는 강아지를 가운데 두고 제목을 양옆으로 (노똘똘의 - 사진 - 견생일지) */
+@media (min-width: 961px) {
+  .hero .grid {position: relative; display: flex; justify-content: center;}
+  .hero-visual {flex: 0 0 auto; width: calc(var(--hv) * .92);}
+  .hero-copy {position: absolute; left: var(--sp5); right: var(--sp5); top: 50%; translate: 0 -50%; padding-bottom: 0; text-align: center;}
+  .hero-copy .eyebrow {display: block; width: calc((100% - var(--hv) * .92) / 2); letter-spacing: .08em; white-space: nowrap;}
+  .hero-copy h2 {display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--hv) * .92) minmax(0, 1fr); white-space: nowrap; margin-bottom: 0;}
+  .hero-copy h2 em {grid-column: 3;}
+}
+/* 첫 화면: 태블릿·휴대폰은 위 '노똘똘의' - 강아지 - 아래 '견생일지' */
+@media (max-width: 960px) {
+  .hero .grid {position: relative; grid-template-columns: minmax(0, 1fr); gap: 0;}
+  .hero-copy {position: absolute; top: 0; bottom: 0; left: 0; right: 0; display: flex; flex-direction: column; padding-bottom: 0; text-align: center;}
+  .hero-copy h2 {display: flex; flex: 1; flex-direction: column; justify-content: space-between; margin-bottom: 0; font-size: 96px; line-height: 1.2;}
+  .hero-copy h2 br {display: none;}
+  .hero-visual {justify-content: center; height: clamp(360px, calc(100svh - 490px), 640px); margin: 150px 0 120px;}
+  .hero-visual img {width: auto; max-width: 100%; height: 100%; max-height: none; margin-right: 0;}
+  .hero-visual .circle {left: 50%; right: auto; bottom: 4%; width: auto; height: 82%; aspect-ratio: 1; transform: translateX(-50%); animation-name: morph;}
+  .hero-visual .circle.two {right: auto; bottom: 1%; width: auto; height: 92%;}
+}
+@media (max-width: 600px) {
+  .hero-copy h2 {font-size: clamp(56px, 17vw, 76px);}
+  .hero-visual {height: clamp(300px, calc(100svh - 400px), 460px); margin: 104px 0 88px;}
+}
+/* BANNER: 첫 화면에서 왼쪽으로 넘어가는 3장 */
+main section.hero {padding-top: 0;}
+.banner-track {display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; touch-action: pan-y;}
+.banner-item {grid-area: 1 / 1; min-width: 0; padding-top: var(--sp6); padding-bottom: 44px; visibility: hidden; transform: translateX(100%);}
+.banner-item.on {visibility: visible; transform: none; transition: transform .9s cubic-bezier(.65, 0, .35, 1);}
+.banner-item.out {transform: translateX(-100%); transition: transform .9s cubic-bezier(.65, 0, .35, 1), visibility 0s .9s;}
+.banner.back .banner-item {transform: translateX(-100%);}
+.banner.back .banner-item.on {transform: none;}
+.banner.back .banner-item.out {transform: translateX(100%);}
+.banner-nav {position: relative; z-index: 7; margin-top: -24px; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 0 0 4px;}
+.banner-dot {width: 10px; height: 10px; border: 0; border-radius: 10px; background: var(--ink); opacity: .2; cursor: pointer;}
+.banner-dot.on {width: 28px; opacity: .7;}
+.banner-pause {width: 28px; height: 28px; margin-left: 6px; border: 0; border-radius: var(--blob1); background: var(--tone); color: var(--ink); font-size: 12px; cursor: pointer;}
+/* STORY: 사진 두 장 사이에 한 마디씩 */
+.story {display: flex; align-items: center; justify-content: center;}
+.story .shell {display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; column-gap: clamp(24px, 4vw, 64px);}
+.story-copy {text-align: center;}
+.story h2.story-title {font-size: clamp(40px, 5vw, 68px); line-height: 1.3;}
+.story.big h2.story-title {color: var(--accent2-text);}
+.story-copy p {margin-top: var(--sp4); font-size: clamp(20px, 2vw, 28px); color: var(--ink-soft);}
+.story-photo {width: 100%; max-width: 340px; height: auto; max-height: calc(100vh - var(--head) - 180px); aspect-ratio: 4 / 5; object-fit: cover;}
+.story-photo.one {justify-self: end; align-self: start; border-radius: var(--blob1);}
+.story-photo.two {justify-self: start; align-self: end; margin-top: 70px; border-radius: var(--blob2);}
+.story.baby .story-photo.two {object-position: 50% 70%;}
+.story.big .story-photo.one {object-position: 50% 25%;}
+.story.big .story-photo.two {object-position: 50% 65%;}
+@media (max-width: 960px) {
+  .story .shell {grid-template-columns: 1fr 1fr; column-gap: 14px; row-gap: 28px;}
+  .story-copy {grid-column: 1 / -1; grid-row: 1;}
+  .story-photo.two {margin-top: 36px;}
+}
+@media (max-width: 600px) {
+  .banner-item {padding-top: 28px;}
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-item.on, .banner-item.out {transition: none;}
+}
+/* BANNER 발랄하게: 색 배경·스티커 사진·통통 튀는 움직임 */
+.banner-item.story {position: relative;}
+.story .story-photo {border: 8px solid #fff; box-shadow: 0 14px 30px rgba(34, 40, 49, .16);}
+.story .story-photo.one {rotate: -6deg;}
+.story .story-photo.two {rotate: 6deg;}
+.story::before, .story::after {position: absolute; font-size: 54px; line-height: 1; pointer-events: none;}
+.story::before {content: '♥'; left: 44%; top: 14%; color: var(--accent2-text); rotate: -14deg;}
+.story::after {content: '✦'; right: 40%; bottom: 14%; color: var(--accent2); rotate: 12deg;}
+.story.big::before {color: var(--accent2); content: '✦';}
+.story.big::after {color: var(--accent2-text); content: '♥';}
+@media (max-width: 600px) {
+  .story .story-photo {border-width: 5px;}
+  .story::before, .story::after {font-size: 36px;}
+  .story::before {left: 10%; top: 12%;}
+  .story::after {right: 10%; bottom: 8%;}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banner-item.on, .banner-item.out {transition-timing-function: cubic-bezier(.5, -0.2, .3, 1.25);}
+  .story.on .story-photo.one {animation: stickerPop .7s cubic-bezier(.3, 1.6, .5, 1) .6s backwards, wiggle 2.4s ease-in-out 1.3s infinite alternate;}
+  .story.on .story-photo.two {animation: stickerPop .7s cubic-bezier(.3, 1.6, .5, 1) .85s backwards, wiggle 2.4s ease-in-out 1.55s infinite alternate-reverse;}
+  .story.on .story-title {animation: jumpIn .8s cubic-bezier(.3, 1.8, .5, 1) .5s backwards;}
+  .story.on .story-copy p {animation: jumpIn .8s cubic-bezier(.3, 1.8, .5, 1) .7s backwards;}
+  .story.on::before {animation: stickerPop .6s cubic-bezier(.3, 1.8, .5, 1) 1s backwards, bounce 1.4s ease-in-out 1.6s infinite alternate;}
+  .story.on::after {animation: stickerPop .6s cubic-bezier(.3, 1.8, .5, 1) 1.15s backwards, bounce 1.4s ease-in-out 2.1s infinite alternate;}
+}
+@keyframes stickerPop {from {opacity: 0; scale: .3;} to {opacity: 1; scale: 1;}}
+@keyframes wiggle {from {translate: 0 0;} to {translate: 0 -12px;}}
+@keyframes jumpIn {from {opacity: 0; translate: 0 40px; scale: .8;} to {opacity: 1; translate: 0 0; scale: 1;}}
+@keyframes bounce {from {translate: 0 0; scale: 1;} to {translate: 0 -16px; scale: 1.15;}}
+/* BANNER 3번째: 왕(큰 사진·큰 글씨)과 미니(작은 사진)의 대비 */
+.story.big .shell {grid-template-columns: auto auto; grid-template-rows: auto auto; justify-content: center; align-content: center; column-gap: clamp(30px, 5vw, 80px); row-gap: 24px;}
+.story.big .story-photo.one {grid-column: 1; grid-row: 1 / 3; align-self: center; width: auto; max-width: none; height: min(520px, calc(100vh - var(--head) - 150px)); border-radius: var(--blob3); rotate: -4deg;}
+.story.big .story-copy {grid-column: 2; grid-row: 1; align-self: end; text-align: left;}
+.story.big h2.story-title {font-size: clamp(48px, 5.6vw, 84px); line-height: 1.2;}
+.story.big .story-copy p {margin-top: var(--sp2); font-size: clamp(24px, 2.9vw, 44px); color: var(--ink);}
+.story.big .story-photo.two {grid-column: 2; grid-row: 2; justify-self: end; align-self: start; width: clamp(120px, 12vw, 180px); margin: 0; aspect-ratio: 1; border-radius: 50%; rotate: 10deg;}
+.story.big::before {left: 8%; top: 16%;}
+.story.big::after {right: 9%; bottom: auto; top: 18%;}
+@media (max-width: 960px) {
+  .story.big .shell {grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); column-gap: 12px;}
+  .story.big .story-copy {grid-column: 1 / -1; grid-row: 1;}
+  .story.big .story-photo.one {grid-column: 1; grid-row: 2; width: 100%; height: auto;}
+  .story.big .story-photo.two {grid-column: 2; grid-row: 2; align-self: end; width: 100%;}
+  .story.big h2.story-title {font-size: clamp(44px, 12vw, 72px);}
+  .story.big .story-copy p {font-size: clamp(25px, 7vw, 40px);}
+  .story.big::before {left: 8%; top: 10%;}
+  .story.big::after {right: 8%; top: auto; bottom: 8%;}
+}
+/* 상단 바: 아래쪽을 일직선 대신 울퉁불퉁하게 */
+header.site {box-shadow: none;}
+header.site::after {content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 18px; margin-top: -.5px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 18' preserveAspectRatio='none'%3E%3Cpath fill='%23FAFAF8' fill-opacity='.95' d='M0 0H320V6C292 16 262 18 236 11S190 2 160 8S104 19 72 14S24 1 0 6Z'/%3E%3C/svg%3E") repeat-x 0 0 / 320px 18px; filter: drop-shadow(0 4px 6px rgba(34, 40, 49, .08)); pointer-events: none;}
+header.site:has(nav.main.open)::after {display: none;}

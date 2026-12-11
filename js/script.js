@@ -335,7 +335,7 @@ function initReveal() {
       if (entry.intersectionRatio >= .12) {
         if (!root.classList.contains('intro-lock')) show(el);
         else if (waiting.indexOf(el) < 0) waiting.push(el);
-      } else if (entry.intersectionRatio === 0) {
+      } else if (entry.intersectionRatio === 0 && !el.closest('.banner')) {   // 배너 안의 글·사진은 넘어가도 그대로 둠
         el.classList.remove('in');
         const i = waiting.indexOf(el);
         if (i >= 0) waiting.splice(i, 1);
@@ -795,6 +795,65 @@ function initSoon() {
 }
 
 
+/* ---------- 첫 화면 배너: 왼쪽으로 스르륵 넘어감 ---------- */
+function initBanner() {
+  const banner = document.getElementById('banner');
+  if (!banner) return;
+  const items = Array.from(banner.querySelectorAll('.banner-item'));
+  const dots = Array.from(banner.querySelectorAll('.banner-dot'));
+  const pause = banner.querySelector('.banner-pause');
+  let index = 0;
+  let timer = 0;
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;   // 동작 줄이기: 자동으로 넘기지 않음
+
+  function go(next, back) {
+    next = (next + items.length) % items.length;
+    if (next === index) return;
+    banner.classList.toggle('back', !!back);   // 이전으로 갈 때만 오른쪽으로
+    items.forEach((el, i) => { if (i !== index) el.classList.remove('out'); });
+    void banner.offsetWidth;                   // 새 배너를 시작 위치에 먼저 놓음
+    items[index].classList.replace('on', 'out');
+    items[next].classList.add('on');
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('on', i === next);
+      if (i === next) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
+    });
+    index = next;
+  }
+
+  function play() {
+    clearInterval(timer);
+    if (!paused) timer = setInterval(() => {
+      if (!document.hidden && !document.documentElement.classList.contains('intro-lock')) go(index + 1);
+    }, 4500);
+  }
+
+  function label() {
+    pause.textContent = paused ? '▶' : 'Ⅱ';
+    pause.setAttribute('aria-label', paused ? '배너 자동 넘김' : '배너 멈춤');
+  }
+
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { go(i, i < index); play(); }));
+  pause.addEventListener('click', () => { paused = !paused; label(); play(); });
+
+  // 손가락으로 밀어서 넘기기
+  let startX = 0;
+  let startY = 0;
+  banner.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; startY = e.touches[0].clientY; }, { passive: true });
+  banner.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    go(index + (dx < 0 ? 1 : -1), dx > 0);
+    play();
+  }, { passive: true });
+
+  label();
+  play();
+}
+
+
 /* ---------- 시작 ---------- */
 initIntro();
 initBlink();
@@ -802,6 +861,7 @@ initCursor();
 initHeader();
 initSoon();
 initReveal();
+initBanner();
 initHoliday();
 initTogether();
 initLog();
